@@ -4,185 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kivora LLC — independent game studio</title>
-<meta name="description" content="Independent game studio in Arkansas. Makers of Grav Ball, a physics arcade game where you draw gravity, and Shiftword, a word-slide puzzle.">
+<meta name="description" content="Independent game studio in Arkansas. Makers of Picture Packs, a photo card collecting game you play in your browser; Grav Ball, a physics arcade game where you draw gravity; and Shiftword, a word-slide puzzle.">
+<meta name="theme-color" content="#F1F2F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#0B0D1A;
-    --panel:#101426;
-    --ink:#EEF3FF;
-    --ink-dim:#8792B0;
-    --line:rgba(135,146,176,.18);
+    /* the studio: a quiet, light room */
+    --paper:#F1F2F5;
+    --ink:#121318;
+    --ink-2:#555A67;
+    --line:#D8DBE2;
+    --blue:#2638E8;
 
-    /* per-game accents — a new game picks one (or brings its own) */
-    --wire:#3DE0E0;   /* Grav Ball */
-    --well:#E84CC4;
-    --coin:#FFC24B;
-    --leaf:#68B97C;   /* Shiftword */
+    /* each game brings its own world */
+    --pp-bg:#0D1230; --pp-gold:#F4C86A; --pp-ink:#EDF0FF; --pp-dim:#AEB6D8;   /* Picture Packs */
+    --gb-bg:#0B0D1A; --gb-wire:#3DE0E0; --gb-well:#E84CC4; --gb-ink:#EEF3FF; --gb-dim:#99A3C0;    /* Grav Ball */
+    --sw-bg:#DCEADF; --sw-ink:#10291A; --sw-dim:#40594A; --sw-leaf:#2F8A4C;                      /* Shiftword */
 
-    --accent:var(--wire);
-
-    --display:"Chakra Petch",system-ui,sans-serif;
-    --body:"IBM Plex Sans",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Figtree",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--void);
-    color:var(--ink);
-    font-family:var(--body);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    background:var(--paper);color:var(--ink);font-family:var(--body);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
-  a:hover{border-bottom-color:var(--accent)}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 
-  .wrap{width:min(1080px,92vw);margin-inline:auto}
-
-  .eyebrow{
-    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--ink-dim);
-  }
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
 
   /* ---------- top bar ---------- */
-  .bar{position:relative;z-index:3;padding:26px 0}
+  .bar{padding:22px 0}
   .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .mark{
-    font-family:var(--display);font-weight:700;font-size:.95rem;
-    letter-spacing:.28em;text-transform:uppercase;color:var(--ink);border-bottom:none;
-  }
-  .nav{display:flex;gap:22px}
-  .nav a{
-    font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink-dim);border-bottom:none;
-  }
-  .nav a:hover{color:var(--ink)}
-  .mark{white-space:nowrap}
-  @media (max-width:560px){
-    .bar{padding:20px 0}
-    .mark{font-size:.78rem;letter-spacing:.18em}
-    .nav{gap:14px}
-    .nav a{font-size:.67rem;letter-spacing:.1em}
-  }
+  .mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;
+    font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+  .mark svg{width:28px;height:28px;flex:none}
+  .nav{display:flex;gap:6px}
+  .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem;padding:8px 12px;border-radius:999px}
+  .nav a:hover{background:#E3E5EB}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;min-height:74svh;display:flex;flex-direction:column}
-  #stars{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.85}
-  .hero-body{
-    position:relative;z-index:2;margin-top:auto;
-    padding-bottom:clamp(48px,9vh,104px);
+  .hero{padding:clamp(40px,9vh,110px) 0 clamp(40px,7vh,80px)}
+  .hero h1{
+    font-family:var(--display);font-weight:800;font-variation-settings:"opsz" 96;
+    font-size:clamp(2.9rem,8.2vw,7rem);line-height:.95;letter-spacing:-.032em;max-width:15ch;
   }
-  .hero-body h1{
-    font-family:var(--display);font-weight:600;
-    font-size:clamp(2.5rem,7.6vw,5.4rem);line-height:1;
-    letter-spacing:-.02em;max-width:17ch;
-  }
-  .hero-body h1 em{font-style:normal;color:var(--wire)}
-  .lede{
-    margin-top:22px;max-width:46ch;color:var(--ink-dim);
-    font-size:clamp(1rem,1.6vw,1.12rem);
-  }
+  .lede{margin-top:26px;max-width:44ch;color:var(--ink-2);font-size:clamp(1.08rem,1.7vw,1.28rem);line-height:1.5}
 
-  /* ---------- sections ---------- */
-  section{padding:clamp(64px,9vh,112px) 0}
-  .rule{height:1px;background:linear-gradient(90deg,rgba(135,146,176,.32),transparent)}
-  h2{
-    font-family:var(--display);font-weight:600;
-    font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;
-    letter-spacing:-.01em;margin-top:14px;
+  /* the shelf: one tile per game, in that game's colours */
+  .shelf{margin-top:clamp(36px,6vh,60px);display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile{
+    display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:20px;
+    text-decoration:none;transition:transform .2s ease;
   }
-  .prose{margin-top:18px;max-width:58ch;color:var(--ink-dim)}
-  .prose + .prose{margin-top:12px}
+  .tile:hover{transform:translateY(-3px)}
+  .tile b{display:block;font-family:var(--display);font-weight:700;font-size:1.22rem;letter-spacing:-.01em;line-height:1.2}
+  .tile span{display:block;font-size:.92rem;line-height:1.35;opacity:.8}
+  .tile svg{width:52px;height:52px;flex:none}
+  .tile.pp{background:var(--pp-bg);color:var(--pp-ink)}
+  .tile.gb{background:var(--gb-bg);color:var(--gb-ink)}
+  .tile.sw{background:var(--sw-bg);color:var(--sw-ink)}
+  @media (max-width:820px){ .shelf{grid-template-columns:1fr} }
 
-  /* ---------- game cards ---------- */
-  .games{margin-top:48px;display:grid;gap:28px}
+  /* ---------- game windows ---------- */
+  .games{display:grid;gap:clamp(18px,3vw,28px);padding-bottom:clamp(64px,10vh,120px)}
   .game{
-    border:1px solid var(--line);background:var(--panel);
-    display:grid;gap:0;grid-template-columns:1fr;
+    border-radius:28px;overflow:hidden;scroll-margin-top:20px;
+    display:grid;grid-template-columns:1fr;
   }
-  @media (min-width:820px){
-    .game{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
-  }
-  .demo{
-    position:relative;min-height:260px;border-bottom:1px solid var(--line);
-    background:#0A0C18;display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
-  }
-  @media (min-width:820px){
-    .demo{border-bottom:none;border-right:1px solid var(--line)}
-  }
-  .demo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .demo-tag{
-    position:absolute;left:14px;bottom:12px;z-index:2;
-    font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink-dim);
-  }
-  .game-body{padding:clamp(24px,3.4vw,38px)}
-  .game-body h3{
-    font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);
-    line-height:1.1;margin-top:10px;
-  }
-  .game-body p{margin-top:14px;color:var(--ink-dim);max-width:52ch}
+  @media (min-width:880px){ .game{grid-template-columns:minmax(0,5fr) minmax(0,6fr)} }
+  .demo{position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .demo-hint{position:absolute;left:20px;bottom:16px;font-size:.86rem;opacity:.7}
+  .body{padding:clamp(28px,4.4vw,56px)}
+  .game h2{font-family:var(--display);font-weight:800;font-variation-settings:"opsz" 96;
+    font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1;letter-spacing:-.025em}
+  .kind{margin-top:10px;font-weight:600;font-size:1.02rem}
+  .game p.text{margin-top:16px;max-width:54ch}
+  .facts{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 36px}
+  .facts div{display:flex;flex-direction:column-reverse}
+  .facts dt{font-size:.9rem;opacity:.75}
+  .facts dd{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.05;letter-spacing:-.02em}
+  .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;
+    font-weight:600;font-size:1rem;text-decoration:none;line-height:1.2}
+  .status{display:inline-flex;padding:11px 18px;border-radius:999px;font-weight:600;font-size:.95rem;border:1.5px solid currentColor}
+  .quiet{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
-  .specs{
-    margin-top:26px;display:grid;gap:1px;background:var(--line);
-    grid-template-columns:repeat(auto-fit,minmax(112px,1fr));
-    border:1px solid var(--line);
-  }
-  .spec{background:var(--panel);padding:16px 16px}
-  .spec dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--ink-dim)}
-  .spec dd{font-family:var(--display);font-weight:600;font-size:1.55rem;
-    margin-top:6px;color:var(--accent)}
+  /* Picture Packs */
+  .game.pp{background:var(--pp-bg);color:var(--pp-ink)}
+  .game.pp .demo{background:radial-gradient(120% 90% at 30% 20%,#1D2766 0%,var(--pp-bg) 62%)}
+  .game.pp .kind{color:var(--pp-gold)}
+  .game.pp p.text,.game.pp .facts dt{color:var(--pp-dim)}
+  .game.pp .facts dd{color:var(--pp-gold)}
+  .game.pp .btn{background:var(--pp-gold);color:#1B1606}
+  .game.pp .btn:hover{background:#FAD88E}
+  .game.pp a.quiet{color:var(--pp-ink)}
+  .game.pp :focus-visible{outline-color:var(--pp-gold)}
 
-  .actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .badge{
-    display:inline-block;padding:11px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
-    font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--accent);border-bottom-width:1px;
-  }
-  a.badge:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
-  .badge.quiet{border-color:var(--line);color:var(--ink-dim)}
+  /* Grav Ball */
+  .game.gb{background:var(--gb-bg);color:var(--gb-ink)}
+  .game.gb .demo{background:#090B16}
+  .game.gb .demo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .game.gb .kind{color:var(--gb-wire)}
+  .game.gb p.text,.game.gb .facts dt{color:var(--gb-dim)}
+  .game.gb .facts dd{color:var(--gb-wire)}
+  .game.gb .status{color:var(--gb-wire)}
+  .game.gb a.quiet{color:var(--gb-ink)}
+  .game.gb :focus-visible{outline-color:var(--gb-wire)}
 
-  /* ---------- contact ---------- */
-  .contact-grid{
-    margin-top:38px;display:grid;gap:30px;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  }
-  .contact-grid h3{
-    font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--ink-dim);font-weight:400;
-  }
-  .contact-grid p{margin-top:10px;font-size:1.05rem}
+  /* Shiftword */
+  .game.sw{background:var(--sw-bg);color:var(--sw-ink)}
+  .game.sw .demo{background:#CFE2D3}
+  .game.sw .kind{color:var(--sw-leaf)}
+  .game.sw p.text,.game.sw .facts dt{color:var(--sw-dim)}
+  .game.sw .facts dd{color:var(--sw-leaf)}
+  .game.sw .status{color:var(--sw-leaf)}
+  .game.sw a.quiet{color:var(--sw-ink)}
+  .game.sw :focus-visible{outline-color:var(--sw-ink)}
 
-  footer{padding:38px 0 56px;border-top:1px solid var(--line)}
-  .foot{
-    display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;
-    font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--ink-dim);
+  /* ---------- Picture Packs demo: open a pack ---------- */
+  .ppd{position:relative;width:min(340px,86%);height:290px}
+  .pack{
+    position:absolute;left:50%;top:50%;width:150px;height:210px;margin:-105px 0 0 -75px;z-index:2;
+    border:0;border-radius:16px;cursor:pointer;color:#1B1606;font-family:var(--display);
+    background:
+      linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%) 0 0/250% 100%,
+      linear-gradient(160deg,#FBE3A6 0%,#F4C86A 38%,#D9993B 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.35);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease;
+    animation:shine 3.6s ease-in-out infinite;
   }
-  .foot a{color:var(--ink-dim);border-bottom-color:var(--line)}
-  .foot a:hover{color:var(--ink)}
+  .pack::before,.pack::after{content:"";position:absolute;left:10px;right:10px;height:10px;
+    background:repeating-linear-gradient(90deg,rgba(27,22,6,.25) 0 6px,transparent 6px 12px)}
+  .pack::before{top:10px}.pack::after{bottom:10px}
+  .pack b{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+  .pack span{font-family:var(--body);font-size:.82rem;font-weight:600}
+  @keyframes shine{0%,100%{background-position:100% 0,0 0}50%{background-position:-50% 0,0 0}}
+  .ppd.open .pack{transform:translateY(150px) scale(.8);opacity:0;pointer-events:none}
 
-  /* ---------- Shiftword demo grid ---------- */
-  .sw{position:relative;z-index:1;display:grid;gap:7px}
-  .sw-row{display:flex;gap:7px;cursor:pointer}
+  .pcard{
+    position:absolute;left:50%;top:50%;width:120px;margin:-104px 0 0 -60px;padding:7px 7px 9px;
+    background:#FBFBF8;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.4);
+    transform:translateY(40px) scale(.6);opacity:0;
+    transition:transform .6s cubic-bezier(.2,.9,.25,1.15),opacity .3s ease;
+  }
+  .pcard svg{display:block;width:100%;height:auto;border-radius:5px}
+  .pcard figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:7px;
+    font-size:.74rem;font-weight:600;color:#23252D;line-height:1.1}
+  .rar{padding:3px 8px;border-radius:999px;font-size:.64rem;font-weight:700;color:#121318}
+  .ppd.open .pcard{opacity:1}
+  .ppd.open .pcard.c0{transform:translate(-128px,10px) rotate(-9deg);transition-delay:.08s}
+  .ppd.open .pcard.c1{transform:translate(0,-8px) rotate(0deg);transition-delay:.2s}
+  .ppd.open .pcard.c2{transform:translate(128px,10px) rotate(9deg);transition-delay:.32s}
+  .pcard.mythic{box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 0 2px #FF5468,0 0 26px rgba(255,84,104,.55)}
+  .again{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);z-index:3;
+    border:0;background:transparent;color:var(--pp-ink);font:600 .9rem var(--body);text-decoration:underline;
+    text-underline-offset:4px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease .6s}
+  .ppd.open .again{opacity:.85;pointer-events:auto}
+  @media (max-width:480px){
+    .ppd.open .pcard.c0{transform:translate(-98px,16px) rotate(-9deg) scale(.8)}
+    .ppd.open .pcard.c1{transform:translate(0,-8px) scale(.86)}
+    .ppd.open .pcard.c2{transform:translate(98px,16px) rotate(9deg) scale(.8)}
+  }
+
+  /* ---------- Shiftword demo ---------- */
+  .swd{display:grid;gap:8px}
+  .sw-row{display:flex;gap:8px;cursor:pointer;border-radius:12px}
   .sw-tile{
-    width:46px;height:46px;display:grid;place-items:center;
-    font-family:var(--display);font-weight:700;font-size:1.25rem;
-    background:#171B2E;color:var(--ink);border:1px solid rgba(135,146,176,.22);
-    border-radius:8px;transition:background .28s ease,border-color .28s ease,color .28s ease;
+    width:58px;height:58px;display:grid;place-items:center;border-radius:12px;
+    font-family:var(--display);font-weight:800;font-size:1.6rem;
+    background:#FFFFFF;color:var(--sw-ink);box-shadow:0 2px 0 #A9C4B0;
+    transition:background .28s ease,color .28s ease,box-shadow .28s ease;
   }
-  .sw-row.solved .sw-tile{
-    background:color-mix(in srgb,var(--leaf) 26%,#171B2E);
-    border-color:color-mix(in srgb,var(--leaf) 70%,transparent);
-  }
-  @media (max-width:380px){ .sw-tile{width:40px;height:40px;font-size:1.05rem} }
+  .sw-row.solved .sw-tile{background:var(--sw-leaf);color:#FFFFFF;box-shadow:0 2px 0 #1F6234}
+  @media (max-width:380px){ .sw-tile{width:50px;height:50px;font-size:1.35rem} }
 
+  /* ---------- studio & contact ---------- */
+  .studio{border-top:1px solid var(--line);padding:clamp(56px,9vh,104px) 0}
+  .studio .wrap{display:grid;gap:18px 60px}
+  @media (min-width:880px){
+    .studio .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+    .studio .wrap > :last-child{padding-left:clamp(28px,4.4vw,56px)}
+  }
+  .studio h2{font-family:var(--display);font-weight:800;font-variation-settings:"opsz" 96;
+    font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.025em}
+  .studio p{color:var(--ink-2);max-width:56ch}
+  .studio p + p{margin-top:14px}
+  .contact{margin-top:6px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .contact h3{font-size:.95rem;font-weight:600;color:var(--ink)}
+  .contact p{margin-top:4px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 48px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--ink-2);font-size:.95rem}
+  .foot a{color:var(--ink-2)}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .facts{gap:12px 26px}
+    .facts dd{font-size:1.7rem}
+    .nav a{padding:8px 9px;font-size:.92rem}
+    .demo{min-height:300px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
@@ -193,8 +221,11 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="/">Kivora LLC</a>
-    <nav class="nav">
+    <a class="mark" href="/">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#121318"/><circle cx="9" cy="10" r="3.2" fill="#3DE0E0"/><rect x="15.5" y="6.8" width="6.4" height="6.4" rx="1.6" fill="#7CCB93"/><rect x="6" y="16" width="16" height="6" rx="1.6" fill="#F4C86A"/></svg>
+      Kivora
+    </a>
+    <nav class="nav" aria-label="Main">
       <a href="#games">Games</a>
       <a href="/support.html">Support</a>
       <a href="/privacy.html">Privacy</a>
@@ -202,123 +233,141 @@
   </div>
 </header>
 
-<div class="hero">
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="hero-body wrap">
-    <h1>Small games, made <em>one at a time</em></h1>
-    <p class="lede">An independent studio of one in Arkansas, building games with their own worlds, soundtracks and rules. No two are alike.</p>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Small games, made one at a time.</h1>
+    <p class="lede">Kivora is an independent studio of one in Arkansas, building games with their own worlds, soundtracks and rules. No two are alike.</p>
+
+    <nav class="shelf" id="games" aria-label="Our games">
+      <a class="tile pp" href="#picture-packs">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="9" y="7" width="26" height="36" rx="4" fill="#FBFBF8" transform="rotate(-10 22 25)"/><rect x="17" y="9" width="26" height="36" rx="4" fill="#FBFBF8"/><rect x="20" y="12" width="20" height="22" rx="2" fill="#2E4DB8"/><circle cx="34" cy="18" r="3" fill="#F4C86A"/><path d="M20 30l7-7 5 5 3-3 5 5v4H20z" fill="#18205A"/></svg>
+        <div><b>Picture Packs</b><span>Play now in your browser</span></div>
+      </a>
+      <a class="tile gb" href="#grav-ball">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 38C18 34 26 22 44 12" stroke="#E84CC4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M8 38C18 34 26 22 44 12" stroke="#E84CC4" stroke-opacity=".18" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="28" cy="22" r="10" fill="#3DE0E0" fill-opacity=".16"/><circle cx="28" cy="22" r="5.5" fill="#EEF3FF"/></svg>
+        <div><b>Grav Ball</b><span>Out now on iOS and Android</span></div>
+      </a>
+      <a class="tile sw" href="#shiftword">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="6" width="18" height="18" rx="4" fill="#2F8A4C"/><rect x="28" y="6" width="18" height="18" rx="4" fill="#FFFFFF"/><rect x="6" y="28" width="18" height="18" rx="4" fill="#FFFFFF"/><rect x="28" y="28" width="18" height="18" rx="4" fill="#2F8A4C"/><text x="15" y="20.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="12" fill="#fff">S</text><text x="37" y="42.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="12" fill="#fff">W</text></svg>
+        <div><b>Shiftword</b><span>Coming soon to iOS and Android</span></div>
+      </a>
+    </nav>
   </div>
+</section>
+
+<div class="wrap games">
+
+  <!-- ================= Picture Packs ================= -->
+  <article class="game pp" id="picture-packs">
+    <div class="demo">
+      <div class="ppd" id="ppdemo">
+        <button class="pack" type="button" aria-label="Open a sample pack"><b>Daily pack</b><span>Tap to open</span></button>
+        <figure class="pcard c0" aria-hidden="true"></figure>
+        <figure class="pcard c1" aria-hidden="true"></figure>
+        <figure class="pcard c2" aria-hidden="true"></figure>
+        <button class="again" type="button">Open another</button>
+      </div>
+    </div>
+    <div class="body">
+      <h2>Picture Packs</h2>
+      <p class="kind">Photo card collecting, in your browser</p>
+      <p class="text">Your photos become cards. Take a photo, send it in, and it could land in tomorrow’s pack for every player to open, collect and trade, with a rarity from Common to Mythic.</p>
+      <p class="text">Open a free pack every day, swap with other players for the cards you’re missing, play card games with your collection, and vote each day for the one photo that goes in the museum for good.</p>
+
+      <dl class="facts">
+        <div><dt>new pack every day</dt><dd>1</dd></div>
+        <div><dt>rarities</dt><dd>6</dd></div>
+        <div><dt>games to play</dt><dd>6</dd></div>
+      </dl>
+
+      <div class="actions">
+        <a class="btn" href="https://play.kivorastudios.online">Play Picture Packs</a>
+        <a class="quiet" href="/support.html#picture-packs">Support</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= Grav Ball ================= -->
+  <article class="game gb" id="grav-ball">
+    <div class="demo">
+      <canvas id="gravsim" aria-label="Interactive demonstration: drag to draw a gravity well and a falling ball curves along it."></canvas>
+      <span class="demo-hint">Drag to pull the ball</span>
+    </div>
+    <div class="body">
+      <h2>Grav Ball</h2>
+      <p class="kind">Physics arcade, for iOS and Android</p>
+      <p class="text">You can't steer the ball. You can only change the world it falls through. Drag your finger to draw a gravity well, and the ball is pulled along the line you leave behind.</p>
+      <p class="text">Fly as far as you can across seven worlds — a neon skyline, a sunset coastline, a snowbound ridge, an erupting volcano, a crystal shaft, a coral reef where the sharks are bigger than you are — or work through 36 puzzles where every hazard keeps moving while you plan.</p>
+
+      <dl class="facts">
+        <div><dt>worlds</dt><dd>7</dd></div>
+        <div><dt>puzzles</dt><dd>36</dd></div>
+        <div><dt>tracks</dt><dd>12</dd></div>
+        <div><dt>unlockables</dt><dd>45</dd></div>
+      </dl>
+
+      <div class="actions">
+        <span class="status">Out now on iOS and Android</span>
+        <!-- To add store buttons, paste the store addresses and remove this comment's wrapper:
+        <a class="btn" style="background:#3DE0E0;color:#06191A" href="APP_STORE_URL_HERE">App Store</a>
+        <a class="btn" style="background:#3DE0E0;color:#06191A" href="GOOGLE_PLAY_URL_HERE">Google Play</a>
+        -->
+        <a class="quiet" href="/support.html#grav-ball">Support</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= Shiftword ================= -->
+  <article class="game sw" id="shiftword">
+    <div class="demo">
+      <div class="swd" id="swdemo" aria-label="Demonstration: rows of letters slide until every line spells a word."></div>
+      <span class="demo-hint">Tap a row to slide it</span>
+    </div>
+    <div class="body">
+      <h2>Shiftword</h2>
+      <p class="kind">Word puzzle, for iOS and Android</p>
+      <p class="text">Every row and every column has to spell a word. Slide a row sideways or a column up and down — letters wrap around the edge — until the whole grid reads in both directions.</p>
+      <p class="text">Three grid sizes and a hundred levels each, three shared puzzles every day, and hidden second solutions to hunt down. Then there's Battle Shift: a ten-by-ten board, three minutes, and an opponent working the same letters.</p>
+
+      <dl class="facts">
+        <div><dt>grid sizes</dt><dd>3</dd></div>
+        <div><dt>levels</dt><dd>300</dd></div>
+        <div><dt>daily puzzles</dt><dd>3</dd></div>
+        <div><dt>opponents</dt><dd>4</dd></div>
+      </dl>
+
+      <div class="actions">
+        <span class="status">Coming soon to iOS and Android</span>
+        <a class="quiet" href="/support.html#shiftword">Support</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= Add a game =================
+  Copy one of the blocks above, give it a new id and name, and
+  change its colours in the "Shiftword" part of the style section
+  (or copy that part and rename .sw). The demo panel can be an
+  <img src="/img/next-game.png" alt=""> instead of a live demo.
+  Add a matching tile to the shelf near the top as well.
+  ================================================ -->
+
 </div>
 
-<div class="rule"></div>
-
-<section id="games">
+<section class="studio" id="studio">
   <div class="wrap">
-    <p class="eyebrow">What we make</p>
-    <h2>Games</h2>
-
-    <div class="games">
-
-      <!-- ================= Grav Ball ================= -->
-      <article class="game" id="grav-ball" style="--accent:var(--wire)">
-        <div class="demo">
-          <canvas id="gravsim" aria-label="Interactive demonstration: drag to draw a gravity well and a falling ball curves along it."></canvas>
-          <span class="demo-tag">Drag to pull the ball</span>
-        </div>
-        <div class="game-body">
-          <p class="eyebrow">Physics arcade &middot; iOS &amp; Android</p>
-          <h3>Grav Ball</h3>
-          <p>You can't steer the ball. You can only change the world it falls through. Drag your finger to draw a gravity well, and the ball is pulled along the line you leave behind.</p>
-          <p>Fly as far as you can across seven worlds — a neon skyline, a sunset coastline, a snowbound ridge, an erupting volcano, a crystal shaft, a coral reef where the sharks are bigger than you are — or work through 36 puzzles where every hazard keeps moving while you plan.</p>
-
-          <dl class="specs">
-            <div class="spec"><dt>Worlds</dt><dd>7</dd></div>
-            <div class="spec"><dt>Puzzles</dt><dd>36</dd></div>
-            <div class="spec"><dt>Tracks</dt><dd>12</dd></div>
-            <div class="spec"><dt>Unlockables</dt><dd>45</dd></div>
-          </dl>
-
-          <div class="actions">
-            <span class="badge">Out now on iOS &amp; Android</span>
-            <!-- TODO: paste the store URLs and delete this comment's wrapper
-            <a class="badge" href="APP_STORE_URL_HERE">App Store</a>
-            <a class="badge" href="GOOGLE_PLAY_URL_HERE">Google Play</a>
-            -->
-            <a class="badge quiet" href="/support.html#grav-ball">Support</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ================= Shiftword ================= -->
-      <article class="game" id="shiftword" style="--accent:var(--leaf)">
-        <div class="demo">
-          <div class="sw" id="swdemo" aria-label="Demonstration: rows of letters slide until every line spells a word."></div>
-          <span class="demo-tag">Tap a row to slide it</span>
-        </div>
-        <div class="game-body">
-          <p class="eyebrow">Word puzzle &middot; iOS &amp; Android</p>
-          <h3>Shiftword</h3>
-          <p>Every row and every column has to spell a word. Slide a row sideways or a column up and down — letters wrap around the edge — until the whole grid reads in both directions.</p>
-          <p>Three grid sizes and a hundred levels each, three shared puzzles every day, and hidden second solutions to hunt down. Then there's Battle Shift: a ten-by-ten board, three minutes, and an opponent working the same letters.</p>
-
-          <dl class="specs">
-            <div class="spec"><dt>Sizes</dt><dd>3</dd></div>
-            <div class="spec"><dt>Levels</dt><dd>300</dd></div>
-            <div class="spec"><dt>Daily</dt><dd>3</dd></div>
-            <div class="spec"><dt>Opponents</dt><dd>4</dd></div>
-          </dl>
-
-          <div class="actions">
-            <span class="badge">Coming soon to iOS &amp; Android</span>
-            <a class="badge quiet" href="/support.html#shiftword">Support</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ================= Add a game =================
-      Copy this block, give it an id, a name, and an accent colour
-      (--wire, --well, --coin, --leaf, or any hex). The demo panel is
-      optional: drop a still image or an <img> in place of the canvas.
-
-      <article class="game" id="next-game" style="--accent:var(--coin)">
-        <div class="demo"><img src="/img/next-game.png" alt=""></div>
-        <div class="game-body">
-          <p class="eyebrow">Genre &middot; Platforms</p>
-          <h3>Game name</h3>
-          <p>One paragraph on what the player actually does.</p>
-          <dl class="specs">
-            <div class="spec"><dt>Label</dt><dd>00</dd></div>
-          </dl>
-          <div class="actions">
-            <span class="badge">In development</span>
-            <a class="badge quiet" href="/support.html">Support</a>
-          </div>
-        </div>
-      </article>
-      ================================================ -->
-
+    <h2>Kivora</h2>
+    <div>
+      <p>Kivora LLC is a one-person studio in Arkansas. Every game is built end to end here — code, art, sound and the puzzles themselves — which is why they stay small and why each one gets its own look.</p>
+      <p>The mobile games are free, carry ads, and never ask for an account; nothing you do in them leaves your phone. Picture Packs is played in your browser with a free account, so your collection follows you to any device.</p>
     </div>
   </div>
 </section>
 
-<div class="rule"></div>
-
-<section id="studio">
+<section class="studio" id="contact">
   <div class="wrap">
-    <p class="eyebrow">The studio</p>
-    <h2>Kivora</h2>
-    <p class="prose">Kivora LLC is a one-person studio in Arkansas. Every game is built end to end here — code, art, sound and the puzzles themselves — which is why they stay small and why each one gets its own look.</p>
-    <p class="prose">Games are free, carry ads, and never ask for an account. Nothing you do in them leaves your phone.</p>
-  </div>
-</section>
-
-<div class="rule"></div>
-
-<section id="contact">
-  <div class="wrap">
-    <p class="eyebrow">Get in touch</p>
-    <h2>Support &amp; enquiries</h2>
-    <div class="contact-grid">
+    <h2>Support and enquiries</h2>
+    <div class="contact">
       <div>
         <h3>Player support</h3>
         <p><a href="mailto:support@kivorastudios.online">support@kivorastudios.online</a></p>
@@ -329,62 +378,65 @@
       </div>
       <div>
         <h3>Help pages</h3>
-        <p><a href="/support.html">Support</a> &middot; <a href="/privacy.html">Privacy</a></p>
+        <p><a href="/support.html">Support</a> and <a href="/privacy.html">Privacy</a></p>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot">
-    <span>&copy; 2026 Kivora LLC</span>
-    <span><a href="/support.html">Support</a> &middot; <a href="/privacy.html">Privacy</a></span>
-    <span>Arkansas, USA</span>
+    <span>&copy; 2026 Kivora LLC, Arkansas, USA</span>
+    <span><a href="/support.html">Support</a> &nbsp; <a href="/privacy.html">Privacy</a> &nbsp; <a href="https://play.kivorastudios.online">Picture Packs</a></span>
   </div>
 </footer>
 
 <script>
-/* ---------------- hero starfield ---------------- */
+/* ---------------- Picture Packs: open a pack ---------------- */
 (function () {
-  const canvas = document.getElementById('stars');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const box = document.getElementById('ppdemo');
+  if (!box) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, pts = [];
+  const cards = box.querySelectorAll('.pcard');
+  const RARITY = { Common:'#C3C9D6', Uncommon:'#4ADE80', Rare:'#60A5FA', Epic:'#C084FC', Legendary:'#FBBF24', Mythic:'#FF5468' };
+  // little drawn "photos", so the demo needs no image files
+  const PHOTOS = [
+    ['Lake at dusk', '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A6B"/><stop offset=".55" stop-color="#F45F8A"/><stop offset="1" stop-color="#6A3C8F"/></linearGradient></defs><rect width="100" height="120" fill="url(#a)"/><circle cx="62" cy="52" r="14" fill="#FFE2A8"/><path d="M0 70l22-14 18 10 20-16 22 14 18-8v40H0z" fill="#3B2457"/><rect y="84" width="100" height="36" fill="#5B3A84"/><path d="M50 90h24M54 97h16M58 104h8" stroke="#FFD39A" stroke-width="2" stroke-linecap="round"/>'],
+    ['City at night', '<rect width="100" height="120" fill="#141B4A"/><g fill="#fff" opacity=".8"><circle cx="14" cy="14" r="1"/><circle cx="40" cy="8" r="1"/><circle cx="76" cy="18" r="1.2"/><circle cx="88" cy="6" r="1"/><circle cx="58" cy="24" r=".9"/></g><circle cx="78" cy="30" r="8" fill="#F4E9C8"/><path d="M0 120V70h14V52h14v20h10V40h18v34h10V58h16v16h18v46z" fill="#0A0E2A"/><g fill="#F4C86A"><rect x="18" y="58" width="3" height="4"/><rect x="42" y="46" width="3" height="4"/><rect x="48" y="56" width="3" height="4"/><rect x="42" y="66" width="3" height="4"/><rect x="70" y="64" width="3" height="4"/><rect x="88" y="80" width="3" height="4"/><rect x="6" y="80" width="3" height="4"/></g>'],
+    ['Low tide', '<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3F4"/><stop offset="1" stop-color="#D8F1FF"/></linearGradient></defs><rect width="100" height="120" fill="url(#b)"/><circle cx="28" cy="30" r="11" fill="#FFF3B0"/><rect y="62" width="100" height="22" fill="#2F86C8"/><path d="M0 66q12-4 25 0t25 0 25 0 25 0" stroke="#BFE8FF" stroke-width="2" fill="none"/><path d="M0 84h100v36H0z" fill="#F2D49B"/><path d="M0 84q25 8 50 2t50 4" fill="#E5C27F"/>'],
+  ];
+  const DRAWS = [['Common','Rare','Mythic'], ['Uncommon','Legendary','Common'], ['Rare','Epic','Uncommon'], ['Common','Mythic','Epic']];
+  let draw = 0, touched = false;
 
-  function seed() {
-    pts = [];
-    const n = Math.round(Math.min(150, (W * H) / 9000));
-    for (let i = 0; i < n; i++) {
-      pts.push({
-        x: ((i * 9301 + 49297) % 233280) / 233280,
-        y: ((i * 4021 + 15731) % 233280) / 233280,
-        r: 0.6 + ((i * 7919) % 100) / 100 * 1.1,
-        s: 0.1 + ((i * 6151) % 100) / 100 * 0.25
-      });
-    }
+  function deal() {
+    const rar = DRAWS[draw % DRAWS.length];
+    draw++;
+    cards.forEach((c, i) => {
+      const p = PHOTOS[(i + draw) % PHOTOS.length];
+      const r = rar[i];
+      c.className = 'pcard c' + i + (r === 'Mythic' ? ' mythic' : '');
+      c.innerHTML = '<svg viewBox="0 0 100 120" aria-hidden="true">' + p[1].replace(/id="(a|b)"/g, 'id="$1' + i + draw + '"').replace(/url\(#(a|b)\)/g, 'url(#$1' + i + draw + ')') + '</svg>'
+        + '<figcaption><span>' + p[0] + '</span><span class="rar" style="background:' + RARITY[r] + '">' + r + '</span></figcaption>';
+    });
   }
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed();
-  }
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of pts) {
-      const y = reduce ? p.y * H : (p.y * H + t * 0.012 * p.s * H) % H;
-      ctx.beginPath();
-      ctx.arc(p.x * W, y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(238,243,255,' + (0.10 + p.s * 0.5) + ')';
-      ctx.fill();
-    }
-  }
-  resize();
-  addEventListener('resize', resize);
-  if (reduce) { draw(0); return; }
-  (function frame(now) { draw(now); requestAnimationFrame(frame); })(0);
+  function open() { deal(); box.classList.add('open'); }
+  function close() { box.classList.remove('open'); }
+
+  box.querySelector('.pack').addEventListener('click', () => { touched = true; open(); });
+  box.querySelector('.again').addEventListener('click', () => {
+    touched = true; close(); setTimeout(open, reduce ? 0 : 420);
+  });
+
+  deal();
+  if (reduce) { box.classList.add('open'); return; }
+  // until someone plays with it: open, wait, close, repeat
+  setTimeout(function loop() {
+    if (touched) return;
+    open();
+    setTimeout(() => { if (!touched) close(); }, 3800);
+    setTimeout(loop, 6400);
+  }, 1400);
 })();
 
 /* ---------------- Grav Ball: draw a gravity well ---------------- */
@@ -574,8 +626,5 @@
   }
 })();
 </script>
-</body>
-</html>
-
 </body>
 </html>
